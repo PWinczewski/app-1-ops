@@ -2,6 +2,20 @@
 pipeline {
     agent any
 
+    parameters {
+        string(
+            name: 'GREETING',
+            defaultValue: 'Hello Jenkins!',
+            description: 'Enter a greeting message'
+        )
+
+        choice(
+            name: 'BRANCH',
+            choices: ['main', 'develop', 'test'],
+            description: 'Select a branch'
+        )
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -21,6 +35,13 @@ pipeline {
             steps {
                 echo 'Running tests...'
                 bat 'echo Tests passed!'
+            }
+        }
+
+        stage('Example') {
+            steps {
+                echo "GREETING: ${params.GREETING}"
+                echo "BRANCH: ${params.BRANCH}"
             }
         }
 
