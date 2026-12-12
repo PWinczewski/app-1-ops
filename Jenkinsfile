@@ -25,8 +25,10 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Checking out source code...'
-                checkout scm
+                echo 'Cloning TimeRiddle repository...'
+
+                git branch: "${params.BRANCH}",
+                    url: 'https://github.com/PeterPorzuczek/TimeRiddle.git'
             }
         }
 
