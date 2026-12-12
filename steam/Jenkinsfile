@@ -6,19 +6,15 @@ pipeline {
         stage('Gracze online') {
             steps {
                 powershell '''
-                    $ErrorActionPreference = "Stop"
-                    $appid = 570
+                    ./steam/gracze.ps1
+                '''
+            }
+        }
 
-                    $url = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=$appid"
-
-                    $response = Invoke-RestMethod `
-                        -Uri $url `
-                        -Method Get `
-                        -UseBasicParsing `
-                        -TimeoutSec 20
-
-                    Write-Host "Game ID: $appid"
-                    Write-Host "Players online: $($response.response.player_count)"
+        stage('Nowosci od tworcow') {
+            steps {
+                powershell '''
+                    ./steam/nowosci.ps1
                 '''
             }
         }
