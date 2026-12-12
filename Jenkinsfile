@@ -14,6 +14,12 @@ pipeline {
             choices: ['main', 'develop', 'test'],
             description: 'Select a branch'
         )
+
+        booleanParam(
+            name: 'DEPLOY',
+            defaultValue: false,
+            description: 'Enable or disable deployment'
+        )
     }
 
     stages {
@@ -42,10 +48,16 @@ pipeline {
             steps {
                 echo "GREETING: ${params.GREETING}"
                 echo "BRANCH: ${params.BRANCH}"
+                echo "DEPLOY: ${params.DEPLOY}"
             }
         }
 
         stage('Deploy') {
+            when {
+                expression {
+                    return params.DEPLOY == true
+                }
+            }
             steps {
                 echo 'Deploying application...'
                 bat 'echo Deployment successful!'
